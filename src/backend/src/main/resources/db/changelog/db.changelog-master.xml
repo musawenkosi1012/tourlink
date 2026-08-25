@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.3.xsd">
+
+    <changeSet id="001-tourlink-master-schema" author="tourlink-architect">
+        <sql>
+            CREATE EXTENSION IF NOT EXISTS postgis;
+
+            -- Core Tenants & Authentication
+            CREATE TABLE tenants (
+                id UUID PRIMARY KEY,
+                name VARCHAR(200) NOT NULL,
+                created_at TIMESTAMPTZ DEFAULT NOW()
+            );
+
+            CREATE TABLE roles (
+                id UUID PRIMARY KEY,
+                name VARCHAR(50) UNIQUE NOT NULL
+            );
+
+            CREATE TABLE users (
+                id UUID PRIMARY KEY,
+                tenant_id UUID REFERENCES tenants(id),
+                email VARCHAR(255) UNIQUE NOT NULL,
+                password_hash VARCHAR(255) NOT NULL,
+                full_name VARCHAR(150),
+                role VARCHAR(50) NOT NULL,
+                created_at TIMESTAMPTZ DEFAULT NOW(),
+                updated_at TIMESTAMPTZ DEFAULT NOW()
+            );
+
+            CREATE TABLE tourist_profiles (
+                id UUID PRIMARY KEY,
+                user_id UUID UNIQUE REFERENCES users(id) NOT NULL,
+                country_of_origin VARCHAR(100),
+                preferred_currency VARCHAR(10) DEFAULT 'USD',
+                travel_style VARCHAR(50) DEFAULT 'COMFORT',
+                created_at TIMESTAMPTZ DEFAULT NOW()
+            );
+
+            -- Spatial Destinations & Attractions
+            CREATE TABLE destinations (
+                id UUID PRIMARY KEY,
+                name VARCHAR(200) NOT NULL,
+                region VARCHAR(100) NOT NULL,
+                description TEXT,
+                latitude DOUBLE PRECISION NOT NULL,
+                longitude DOUBLE PRECISION NOT NULL,
+                category VARCHAR(50) NOT NULL,
+                geom GEOMETRY(Point, 4326),
+                created_at TIMESTAMPTZ DEFAULT NOW()
+            );
+            CREATE INDEX idx_destinations_geom ON destinations USING GIST(geom);
+
+            CREATE TABLE attractions (
+                id UUID PRIMARY KEY,
+                destination_id UUID REFERENCES destinations(id) NOT NULL,
+                name VARCHAR(200) NOT NULL,
+                description TEXT,
+                latitude DOUBLE PRECISION NOT NULL,
+                longitude DOUBLE PRECISION NOT NULL,
+                entry_fee_usd NUMERIC(10,2) DEFAULT 0.00,
+                geom GEOMETRY(Point, 4326),
+                created_at TIMESTAMPTZ DEFAULT NOW()
+            );
+            CREATE INDEX idx_attractions_geom ON attractions USING GIST(geom);
+
+            -- Tourism Businesses & Verification
+            CREATE TABLE businesses (
+                id UUID PRIMARY KEY,
+                tenant_id UUID REFERENCES tenants(id) NOT NULL,
+                name VARCHAR(200) NOT NULL,
+                category VARCHAR(50) NOT NULL,
+                description TEXT,
+                contact_email VARCHAR(255),
+                contact_phone VARCHAR(50),
+                is_verified BOOLEAN DEFAULT FALSE,
+                rating_avg NUMERIC(3,2) DEFAULT 5.00,
+                created_at TIMESTAMPTZ DEFAULT NOW()
+            );
+
+            CREATE TABLE business_verifications (
+                id UUID PRIMARY KEY,
+                business_id UUID REFERENCES businesses(id) NOT NULL,
+                document_url VARCHAR(500) NOT NULL,
+                status VARCHAR(50) DEFAULT 'PENDING',
+                submitted_at TIMESTAMPTZ DEFAULT NOW(),
+                verified_at TIMESTAMPTZ
+            );
+
+            -- Listings (Accommodation, Transport, Activities, Restaurants)
+            CREATE TABLE accommodations (
+                id UUID PRIMARY KEY,
+                business_id UUID REFERENCES businesses(id) NOT NULL,
+                destination_id UUID REFERENCES destinations(id) NOT NULL,
+                name VARCHAR(200) NOT NULL,
+                room_type VARCHAR(100) NOT NULL,
+                nightly_rate_usd NUMERIC(10,2) NOT NULL,
+                max_guests INT DEFAULT 2,
+                created_at TIMESTAMPTZ DEFAULT NOW()
+            );
+
+            CREATE TABLE transport_providers (
+                id UUID PRIMARY KEY,
+                business_id UUID REFERENCES businesses(id) NOT NULL,
+                vehicle_type VARCHAR(100) NOT NULL,
+                capacity INT NOT NULL
+            );
+
+            CREATE TABLE transport_routes (
+                id UUID PRIMARY KEY,
+                provider_id UUID REFERENCES transport_providers(id) NOT NULL,
+                origin VARCHAR(100) NOT NULL,
+                destination VARCHAR(100) NOT NULL,
+                fare_usd NUMERIC(10,2) NOT NULL
+            );
+
+            CREATE TABLE activities (
+                id UUID PRIMARY KEY,
+                business_id UUID REFERENCES businesses(id) NOT NULL,
+                destination_id UUID REFERENCES destinations(id) NOT NULL,
+                title VARCHAR(200) NOT NULL,
+                duration_hours NUMERIC(4,1) NOT NULL,
+                price_usd NUMERIC(10,2) NOT NULL,
+                created_at TIMESTAMPTZ DEFAULT NOW()
+            );
+
+            CREATE TABLE restaurants (
+                id UUID PRIMARY KEY,
+                business_id UUID REFERENCES businesses(id) NOT NULL,
+                destination_id UUID REFERENCES destinations(id) NOT NULL,
+                name VARCHAR(200) NOT NULL,
+                cuisine_type VARCHAR(100),
+                avg_cost_per_person_usd NUMERIC(10,2) NOT NULL
+            );
+
+            -- Listings Master Mapping Table
+            CREATE TABLE listings (
+                id UUID PRIMARY KEY,
+                business_id UUID REFERENCES businesses(id) NOT NULL,
+                destination_id UUID REFERENCES destinations(id) NOT NULL,
+                title VARCHAR(200) NOT NULL,
+                listing_type VARCHAR(50) NOT NULL,
+                price_usd NUMERIC(10,2) NOT NULL,
+                price_last_updated_at TIMESTAMPTZ DEFAULT NOW()
+            );
+
+            -- Itineraries & Trip Planning
+            CREATE TABLE itineraries (
+                id UUID PRIMARY KEY,
+                user_id UUID REFERENCES users(id),
+                title VARCHAR(200) NOT NULL,
+                destination_id UUID REFERENCES destinations(id) NOT NULL,
+                duration_days INT NOT NULL,
+                total_cost_usd NUMERIC(10,2) NOT NULL,
+                status VARCHAR(50) DEFAULT 'DRAFT',
+                created_at TIMESTAMPTZ DEFAULT NOW()
+            );
+
+            CREATE TABLE itinerary_days (
+                id UUID PRIMARY KEY,
+                itinerary_id UUID REFERENCES itineraries(id) ON DELETE CASCADE,
+                day_number INT NOT NULL,
+                location_name VARCHAR(100) NOT NULL
+            );
+
+            CREATE TABLE itinerary_activities (
+                id UUID PRIMARY KEY,
+                itinerary_day_id UUID REFERENCES itinerary_days(id) ON DELETE CASCADE,
+                activity_type VARCHAR(50) NOT NULL,
+                title VARCHAR(200) NOT NULL,
+                price_usd NUMERIC(10,2) NOT NULL,
+                listing_id UUID REFERENCES listings(id)
+            );
+
+            -- Bookings & Workflow
+            CREATE TABLE bookings (
+                id UUID PRIMARY KEY,
+                booking_reference VARCHAR(50) UNIQUE NOT NULL,
+                user_id UUID REFERENCES users(id) NOT NULL,
+                business_id UUID REFERENCES businesses(id) NOT NULL,
+                booking_date DATE NOT NULL,
+                guests_count INT DEFAULT 1,
+                total_price_usd NUMERIC(10,2) NOT NULL,
+                status VARCHAR(50) DEFAULT 'PENDING', -- PENDING, CONFIRMED, REJECTED, CANCELLED
+                created_at TIMESTAMPTZ DEFAULT NOW()
+            );
+
+            -- Reviews & Moderation
+            CREATE TABLE reviews (
+                id UUID PRIMARY KEY,
+                user_id UUID REFERENCES users(id) NOT NULL,
+                business_id UUID REFERENCES businesses(id) NOT NULL,
+                rating INT CHECK (rating >= 1 AND rating <= 5),
+                comment TEXT,
+                status VARCHAR(50) DEFAULT 'APPROVED', -- PENDING, APPROVED, REJECTED
+                created_at TIMESTAMPTZ DEFAULT NOW()
+            );
+
+            -- Notifications
+            CREATE TABLE notifications (
+                id UUID PRIMARY KEY,
+                user_id UUID REFERENCES users(id) NOT NULL,
+                title VARCHAR(200) NOT NULL,
+                message TEXT NOT NULL,
+                is_read BOOLEAN DEFAULT FALSE,
+                created_at TIMESTAMPTZ DEFAULT NOW()
+            );
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

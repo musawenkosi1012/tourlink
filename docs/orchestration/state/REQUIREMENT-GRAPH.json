@@ -1,0 +1,70 @@
+{
+  "requirements": [
+    {
+      "req_id": "REQ-CORE-001",
+      "source": "01_PRODUCT_VISION.md",
+      "priority": "CRITICAL",
+      "feature_id": "FEATURE-001",
+      "user_story": "As a developer, I want a modular monolith foundation so that domain services remain cohesive.",
+      "acceptance_criteria": ["Modular Spring Boot package structure verified"],
+      "implementation_status": "PLANNED",
+      "test_status": "PLANNED",
+      "evidence_status": "PENDING"
+    },
+    {
+      "req_id": "REQ-AUTH-001",
+      "source": "11_SECURITY_REQUIREMENTS.md",
+      "priority": "CRITICAL",
+      "feature_id": "FEATURE-002",
+      "user_story": "As a tourist or business owner, I want to securely register and log in so that my profile and saved preferences are preserved.",
+      "acceptance_criteria": ["POST /api/v1/auth/register returns 201 Created", "POST /api/v1/auth/login returns JWT token"],
+      "implementation_status": "PLANNED",
+      "test_status": "PLANNED",
+      "evidence_status": "PENDING"
+    },
+    {
+      "req_id": "REQ-SPATIAL-001",
+      "source": "13_DATA_REQUIREMENTS.md",
+      "priority": "HIGH",
+      "feature_id": "FEATURE-006",
+      "user_story": "As a tourist, I want spatial radius search so that I can discover attractions near my location.",
+      "acceptance_criteria": ["GET /api/v1/destinations/nearby returns PostGIS radius results in under 100ms"],
+      "implementation_status": "PLANNED",
+      "test_status": "PLANNED",
+      "evidence_status": "PENDING"
+    },
+    {
+      "req_id": "REQ-AI-001",
+      "source": "10_AI_REQUIREMENTS.md",
+      "priority": "CRITICAL",
+      "feature_id": "FEATURE-013",
+      "user_story": "As a tourist, I want to search using natural language prompts so that I don't have to fill out complex forms.",
+      "acceptance_criteria": ["POST /api/v1/ai/parse-intent parses prompt into structured JSON"],
+      "implementation_status": "PLANNED",
+      "test_status": "PLANNED",
+      "evidence_status": "PENDING"
+    },
+    {
+      "req_id": "REQ-AI-002",
+      "source": "10_AI_REQUIREMENTS.md",
+      "priority": "CRITICAL",
+      "feature_id": "FEATURE-015",
+      "user_story": "As a tourist, I want an automated 3-day itinerary generated from my query so that my trip is organized day-by-day.",
+      "acceptance_criteria": ["POST /api/v1/ai/generate-itinerary returns verified multi-day itinerary JSON"],
+      "implementation_status": "PLANNED",
+      "test_status": "PLANNED",
+      "evidence_status": "PENDING"
+    },
+    {
+      "req_id": "REQ-COST-001",
+      "source": "09_BUSINESS_RULES.md",
+      "priority": "CRITICAL",
+      "feature_id": "FEATURE-016",
+      "user_story": "As a tourist, I want an accurate estimated total cost including transport, lodging, and activities so that I can manage my budget.",
+      "acceptance_criteria": ["Calculates trip cost deterministically using listed prices", "Transport cost included"],
+      "implementation_status": "PLANNED",
+      "test_status": "PLANNED",
+      "evidence_status": "PENDING"
+    }
+  ]
+}

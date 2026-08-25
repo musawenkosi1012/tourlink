@@ -1,0 +1,16 @@
+{
+  "patterns": [
+    {
+      "pattern_id": "FP-001",
+      "trigger": "API_PAGINATION_FAIL",
+      "occurrences": 1,
+      "response_action": "Require API contract review before frontend task assignment."
+    },
+    {
+      "pattern_id": "FP-002",
+      "trigger": "TRANSPORT_BUDGET_OMISSION",
+      "occurrences": 1,
+      "response_action": "Automatically attach transport calculation invariant test to FEATURE-016."
+    }
+  ]
+}

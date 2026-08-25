@@ -1,0 +1,38 @@
+{
+  "invariants": [
+    {
+      "id": "ARCH-001-A",
+      "rule": "Controllers must not contain business logic.",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "ARCH-001-B",
+      "rule": "Repositories must not contain UI logic.",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "ARCH-001-C",
+      "rule": "Frontend must not access the database directly.",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "ARCH-001-D",
+      "rule": "AI components must not directly write to persistent storage without deterministic application validation.",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "ARCH-001-E",
+      "rule": "External API calls must pass through controlled abstraction services.",
+      "severity": "HIGH"
+    },
+    {
+      "id": "ARCH-001-F",
+      "rule": "Security checks must exist at protected backend domain boundaries.",
+      "severity": "CRITICAL"
+    }
+  ],
+  "architecture_type": "MODULAR_MONOLITH",
+  "approved_libraries": ["Spring Boot 3.x", "React 18+", "TypeScript", "PostGIS 3.x", "Redis 7.x", "Spring Security", "Liquibase", "Resilience4j", "ArchUnit"],
+  "bounded_contexts_count": 8,
+  "specification_ref": "docs/architecture/SYSTEM_ARCHITECTURE.md"
+}

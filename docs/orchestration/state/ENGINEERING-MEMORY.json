@@ -1,0 +1,24 @@
+{
+  "decisions_remembered": [
+    "Modular monolith architecture enforced. Microservices explicitly rejected for early startup phase.",
+    "AI must query verified backend databases via function calling tools before rendering travel plans."
+  ],
+  "rejected_approaches": [
+    "Unconstrained chatbot generating travel itineraries without database grounding.",
+    "Frontend directly accessing database endpoints."
+  ],
+  "failure_patterns_learned": [
+    {
+      "pattern_id": "FP-001",
+      "name": "Frontend Pagination Mismatch",
+      "description": "Frontend implementation agents repeatedly misunderstanding backend zero-indexed pagination.",
+      "mitigation": "Require explicit API contract review and OpenAPI schema generation before frontend implementation."
+    },
+    {
+      "pattern_id": "FP-002",
+      "name": "Transport Cost Omission in Trip Budget",
+      "description": "AI budget optimizer omitting transport costs from 3-day itinerary calculation.",
+      "mitigation": "Mandate deterministic budget invariant validator in Feature Tester suite for FEATURE-016."
+    }
+  ]
+}

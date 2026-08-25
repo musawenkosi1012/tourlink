@@ -1,0 +1,58 @@
+{
+  "risk_matrix": [
+    {
+      "feature_id": "FEATURE-002",
+      "risk_score": 8.5,
+      "risk_level": "HIGH",
+      "dimensions": {
+        "security": "HIGH",
+        "financial": "MEDIUM",
+        "data": "HIGH",
+        "ai": "LOW",
+        "privacy": "HIGH",
+        "performance": "MEDIUM",
+        "integration": "MEDIUM",
+        "business": "HIGH",
+        "ux": "LOW",
+        "operational": "MEDIUM"
+      },
+      "mitigations": ["Independent Security Audit", "Spring Security Claims Verification", "MFA Enforcement"]
+    },
+    {
+      "feature_id": "FEATURE-014",
+      "risk_score": 9.0,
+      "risk_level": "HIGH",
+      "dimensions": {
+        "security": "HIGH",
+        "financial": "MEDIUM",
+        "data": "HIGH",
+        "ai": "CRITICAL",
+        "privacy": "MEDIUM",
+        "performance": "HIGH",
+        "integration": "HIGH",
+        "business": "HIGH",
+        "ux": "MEDIUM",
+        "operational": "HIGH"
+      },
+      "mitigations": ["Deterministic Tool Schema Validation", "RAG Grounding Verification", "Zero Hallucination Filter"]
+    },
+    {
+      "feature_id": "FEATURE-016",
+      "risk_score": 8.8,
+      "risk_level": "HIGH",
+      "dimensions": {
+        "security": "MEDIUM",
+        "financial": "CRITICAL",
+        "data": "HIGH",
+        "ai": "HIGH",
+        "privacy": "LOW",
+        "performance": "HIGH",
+        "integration": "MEDIUM",
+        "business": "CRITICAL",
+        "ux": "MEDIUM",
+        "operational": "MEDIUM"
+      },
+      "mitigations": ["Deterministic Pricing Validation", "Transport Budget Invariant Check", "Zero Price Invention Filter"]
+    }
+  ]
+}

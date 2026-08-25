@@ -1,0 +1,80 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FeatureRegistryEntry",
+  "type": "object",
+  "properties": {
+    "feature_id": { "type": "string" },
+    "name": { "type": "string" },
+    "release_tier": {
+      "type": "string",
+      "enum": ["MVP", "V1", "V2", "FUTURE_NATIONAL_SCALE"]
+    },
+    "description": { "type": "string" },
+    "business_objective": { "type": "string" },
+    "actors": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "user_stories": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "backend_requirements": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "frontend_requirements": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "api_contract_ref": { "type": ["string", "null"] },
+    "database_requirements": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "security_requirements": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "out_of_scope": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "PLANNED",
+        "SPECIFIED",
+        "DEPENDENCIES_VERIFIED",
+        "BACKEND_ASSIGNED",
+        "FRONTEND_ASSIGNED",
+        "IMPLEMENTATION",
+        "FEATURE_TESTING",
+        "FEATURE_PASSED",
+        "INTEGRATION_TESTING",
+        "CHROME_QA",
+        "SPECIFICATION_VERIFICATION",
+        "COMPLETE",
+        "FAILED",
+        "FIXING"
+      ]
+    }
+  },
+  "required": [
+    "feature_id",
+    "name",
+    "release_tier",
+    "description",
+    "acceptance_criteria",
+    "dependencies",
+    "status"
+  ]
+}

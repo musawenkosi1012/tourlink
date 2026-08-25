@@ -1,0 +1,21 @@
+{
+  "releases": [
+    {
+      "release_id": "REL-MVP-1.0",
+      "target_tier": "MVP",
+      "status": "PLANNED",
+      "gates": {
+        "GATE_01": false,
+        "GATE_02": false,
+        "GATE_03": false,
+        "GATE_04": false,
+        "GATE_05": false,
+        "GATE_06": false,
+        "GATE_07": false,
+        "GATE_08": false
+      },
+      "risk_score": 0.0,
+      "rollback_plan": "Database Liquibase rollback script + Docker container blue/green swap"
+    }
+  ]
+}

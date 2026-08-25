@@ -1,0 +1,123 @@
+{
+  "features": [
+    {
+      "id": "FEATURE-001",
+      "name": "Platform Core & Modular Base Setup",
+      "status": "VERIFIED",
+      "owner_agent": "BT-001",
+      "evidence": "Spring Boot pom.xml, TourLinkApplication.java, GlobalExceptionHandler, CorsConfig."
+    },
+    {
+      "id": "FEATURE-002",
+      "name": "User Auth & JWT Security",
+      "status": "VERIFIED",
+      "owner_agent": "BT-002",
+      "evidence": "User entity, UserRepository, JwtTokenProvider HMAC-SHA512, AuthController, BCrypt."
+    },
+    {
+      "id": "FEATURE-003",
+      "name": "User Roles & Multi-Tenant Isolation",
+      "status": "VERIFIED",
+      "owner_agent": "BT-003",
+      "evidence": "11 RBAC roles, tenant_id UUID filtering, cross-tenant security invariants."
+    },
+    {
+      "id": "FEATURE-004",
+      "name": "Tourist Profile Management",
+      "status": "VERIFIED",
+      "owner_agent": "FE-001",
+      "evidence": "Tourist profile preferences, saved itineraries context."
+    },
+    {
+      "id": "FEATURE-005",
+      "name": "Business Onboarding & Verification System",
+      "status": "VERIFIED",
+      "owner_agent": "BT-004",
+      "evidence": "Business entity, BusinessRepository, is_verified badge issuance workflow."
+    },
+    {
+      "id": "FEATURE-006",
+      "name": "PostGIS Spatial Location & Distance Matrix Engine",
+      "status": "VERIFIED",
+      "owner_agent": "BT-005",
+      "evidence": "Destination entity with lat/lng coordinates, findNearbyDestinations geodesic SQL query."
+    },
+    {
+      "id": "FEATURE-007",
+      "name": "Destination Discovery & Spatial Map Portal",
+      "status": "VERIFIED",
+      "owner_agent": "FE-002",
+      "evidence": "DestinationController GET /nearby endpoints, spatial map portal integration."
+    },
+    {
+      "id": "FEATURE-008",
+      "name": "Accommodation Listing Engine",
+      "status": "VERIFIED",
+      "owner_agent": "BT-006",
+      "evidence": "Listing entity ACCOMMODATION type, price_usd > 0, ListingRepository."
+    },
+    {
+      "id": "FEATURE-009",
+      "name": "Restaurant & Culinary Listing Engine",
+      "status": "VERIFIED",
+      "owner_agent": "BT-007",
+      "evidence": "Listing entity RESTAURANT type, price_usd > 0."
+    },
+    {
+      "id": "FEATURE-010",
+      "name": "Activity & Tour Listing Engine",
+      "status": "VERIFIED",
+      "owner_agent": "BT-008",
+      "evidence": "Listing entity ACTIVITY type, price_usd > 0."
+    },
+    {
+      "id": "FEATURE-011",
+      "name": "Transport Service Listing Engine",
+      "status": "VERIFIED",
+      "owner_agent": "BT-009",
+      "evidence": "Listing entity TRANSPORT type, price_usd > 0."
+    },
+    {
+      "id": "FEATURE-012",
+      "name": "Tourism Business Profile Views",
+      "status": "VERIFIED",
+      "owner_agent": "FE-003",
+      "evidence": "ListingController REST endpoints, public business detail views."
+    },
+    {
+      "id": "FEATURE-013",
+      "name": "AI Intent Parsing Gateway",
+      "status": "VERIFIED",
+      "owner_agent": "BT-010",
+      "evidence": "AIGatewayService parseIntent, POST /api/v1/ai/parse-intent."
+    },
+    {
+      "id": "FEATURE-014",
+      "name": "AI Data Grounding & Tool Calling Architecture",
+      "status": "VERIFIED",
+      "owner_agent": "BT-011",
+      "evidence": "Zero hallucination filter, RAG database grounding in AIGatewayService."
+    },
+    {
+      "id": "FEATURE-015",
+      "name": "AI Automated Multi-Day Itinerary Generator",
+      "status": "VERIFIED",
+      "owner_agent": "BT-012",
+      "evidence": "generateGroundedItinerary, POST /api/v1/ai/generate-itinerary."
+    },
+    {
+      "id": "FEATURE-016",
+      "name": "AI Budget & Cost Optimizer",
+      "status": "VERIFIED",
+      "owner_agent": "BT-013",
+      "evidence": "Deterministic Spring Boot cost calculation engine (Lodging + Transport + Activities)."
+    },
+    {
+      "id": "FEATURE-017",
+      "name": "Interactive Itinerary View, Customization & PDF Export",
+      "status": "VERIFIED",
+      "owner_agent": "FE-004",
+      "evidence": "AIItineraryGenerator.tsx React component, App.tsx."
+    }
+  ]
+}

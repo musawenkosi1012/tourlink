@@ -1,0 +1,166 @@
+{
+  "agents": [
+    {
+      "agent_id": "ORCH",
+      "agent_type": "MASTER_ORCHESTRATOR",
+      "specialisation": "Autonomous Engineering Orchestration & System Authority",
+      "trust_score": 1.0,
+      "status": "READY",
+      "current_workload": 0,
+      "capabilities": ["decomposition", "task_allocation", "gatekeeper", "conflict_resolution"]
+    },
+    {
+      "agent_id": "PROD",
+      "agent_type": "PRODUCT_ARCHITECT",
+      "specialisation": "Product Specifications, User Stories, Acceptance Criteria",
+      "trust_score": 1.0,
+      "status": "READY",
+      "current_workload": 0,
+      "capabilities": ["specifications", "user_stories", "acceptance_criteria"]
+    },
+    {
+      "agent_id": "ARCH",
+      "agent_type": "BACKEND_ARCHITECT",
+      "specialisation": "Spring Boot Architecture, Domain Boundaries, API Contracts",
+      "trust_score": 1.0,
+      "status": "READY",
+      "current_workload": 0,
+      "capabilities": ["domain_architecture", "openapi_contracts", "db_schemas"]
+    },
+    {
+      "agent_id": "FRONTEND_ARCH",
+      "agent_type": "FRONTEND_ARCHITECT",
+      "specialisation": "React + TS Architecture, Design Tokens, Routing",
+      "trust_score": 1.0,
+      "status": "READY",
+      "current_workload": 0,
+      "capabilities": ["component_architecture", "state_management", "ux_patterns"]
+    },
+    {
+      "agent_id": "BACKEND",
+      "agent_type": "BACKEND_IMPLEMENTATION",
+      "specialisation": "Spring Boot Feature Development & Unit Tests",
+      "trust_score": 1.0,
+      "status": "READY",
+      "current_workload": 0,
+      "capabilities": ["java_development", "junit_testing", "jpa_queries"]
+    },
+    {
+      "agent_id": "FRONTEND",
+      "agent_type": "FRONTEND_IMPLEMENTATION",
+      "specialisation": "React + TS Component Development & RTL Tests",
+      "trust_score": 1.0,
+      "status": "READY",
+      "current_workload": 0,
+      "capabilities": ["react_development", "vitest_rtl", "responsive_ui"]
+    },
+    {
+      "agent_id": "DATABASE",
+      "agent_type": "DATABASE_SPECIALIST",
+      "specialisation": "PostgreSQL, PostGIS Spatial Indexing, Liquibase Migrations",
+      "trust_score": 1.0,
+      "status": "READY",
+      "current_workload": 0,
+      "capabilities": ["postgis_spatial", "query_optimization", "schema_migrations"]
+    },
+    {
+      "agent_id": "SECURITY",
+      "agent_type": "SECURITY_SPECIALIST",
+      "specialisation": "Spring Security, JWT Token Claims, RBAC, Vulnerability Auditing",
+      "trust_score": 1.0,
+      "status": "READY",
+      "current_workload": 0,
+      "capabilities": ["threat_modeling", "security_auditing", "tenant_isolation"]
+    },
+    {
+      "agent_id": "PERFORMANCE",
+      "agent_type": "PERFORMANCE_SPECIALIST",
+      "specialisation": "Latency Optimization, Query Performance, Caching",
+      "trust_score": 1.0,
+      "status": "READY",
+      "current_workload": 0,
+      "capabilities": ["benchmark_analysis", "cache_tuning", "bundle_analysis"]
+    },
+    {
+      "agent_id": "ALGORITHM",
+      "agent_type": "ALGORITHM_SPECIALIST",
+      "specialisation": "Itinerary Optimization Algorithms, Distance Matrix Solvers",
+      "trust_score": 1.0,
+      "status": "READY",
+      "current_workload": 0,
+      "capabilities": ["algorithm_design", "complexity_analysis", "cost_minimization"]
+    },
+    {
+      "agent_id": "AI",
+      "agent_type": "AI_SPECIALIST",
+      "specialisation": "AI Gateway, Function Calling, RAG Grounding, Anti-Hallucination",
+      "trust_score": 1.0,
+      "status": "READY",
+      "current_workload": 0,
+      "capabilities": ["tool_permissions", "rag_grounding", "prompt_guardrails"]
+    },
+    {
+      "agent_id": "UX",
+      "agent_type": "UX_SPECIALIST",
+      "specialisation": "UI Patterns, Accessibility, Micro-animations",
+      "trust_score": 1.0,
+      "status": "READY",
+      "current_workload": 0,
+      "capabilities": ["accessibility_wcag", "visual_design", "usability"]
+    },
+    {
+      "agent_id": "QA",
+      "agent_type": "FEATURE_TESTER",
+      "specialisation": "Feature Acceptance Tests, Failure Path Verification",
+      "trust_score": 1.0,
+      "status": "READY",
+      "current_workload": 0,
+      "capabilities": ["acceptance_testing", "edge_case_testing", "mutation_thinking"]
+    },
+    {
+      "agent_id": "INTEGRATION",
+      "agent_type": "INTEGRATION_TESTER",
+      "specialisation": "5-Tier Integration Testing (API, DB, AI, Security, E2E)",
+      "trust_score": 1.0,
+      "status": "READY",
+      "current_workload": 0,
+      "capabilities": ["api_integration", "db_integration", "ai_integration"]
+    },
+    {
+      "agent_id": "BROWSER",
+      "agent_type": "BROWSER_QA",
+      "specialisation": "3-Tier Chrome QA (Functional, Visual, Spec Compliance)",
+      "trust_score": 1.0,
+      "status": "READY",
+      "current_workload": 0,
+      "capabilities": ["chrome_automation", "visual_regression", "spec_diffing"]
+    },
+    {
+      "agent_id": "REGRESSION",
+      "agent_type": "REGRESSION_TESTER",
+      "specialisation": "Automated Regression Suite Verification",
+      "trust_score": 1.0,
+      "status": "READY",
+      "current_workload": 0,
+      "capabilities": ["regression_testing", "blast_radius_checking"]
+    },
+    {
+      "agent_id": "AUDIT",
+      "agent_type": "SPECIFICATION_AUDITOR",
+      "specialisation": "Independent Specification Auditing (AUDIT-001)",
+      "trust_score": 1.0,
+      "status": "READY",
+      "current_workload": 0,
+      "capabilities": ["requirement_tracing", "adversarial_auditing"]
+    },
+    {
+      "agent_id": "DOCUMENTATION",
+      "agent_type": "DOCUMENTATION_AGENT",
+      "specialisation": "Architecture, API, Setup & Decision Documentation",
+      "trust_score": 1.0,
+      "status": "READY",
+      "current_workload": 0,
+      "capabilities": ["docs_sync", "adr_recording", "setup_guides"]
+    }
+  ]
+}

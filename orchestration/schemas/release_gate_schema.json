@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ReleaseGateEvaluation",
+  "type": "object",
+  "properties": {
+    "release_id": { "type": "string" },
+    "evaluated_at": { "type": "string" },
+    "gates": {
+      "type": "object",
+      "properties": {
+        "GATE_01": { "type": "boolean" },
+        "GATE_02": { "type": "boolean" },
+        "GATE_03": { "type": "boolean" },
+        "GATE_04": { "type": "boolean" },
+        "GATE_05": { "type": "boolean" },
+        "GATE_06": { "type": "boolean" },
+        "GATE_07": { "type": "boolean" },
+        "GATE_08": { "type": "boolean" }
+      },
+      "required": [
+        "GATE_01",
+        "GATE_02",
+        "GATE_03",
+        "GATE_04",
+        "GATE_05",
+        "GATE_06",
+        "GATE_07",
+        "GATE_08"
+      ]
+    },
+    "overall_status": {
+      "type": "string",
+      "enum": ["PASSED", "REJECTED"]
+    },
+    "blocking_reasons": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "required": ["release_id", "evaluated_at", "gates", "overall_status"]
+}

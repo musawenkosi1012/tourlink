@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AgentTaskContract",
+  "type": "object",
+  "properties": {
+    "task_id": { "type": "string" },
+    "feature_id": { "type": "string" },
+    "assigned_agent": { "type": "string" },
+    "task_type": {
+      "type": "string",
+      "enum": [
+        "SPECIFICATION",
+        "BACKEND_DEV",
+        "FRONTEND_DEV",
+        "FEATURE_TEST",
+        "INTEGRATION_TEST_API",
+        "INTEGRATION_TEST_DB",
+        "INTEGRATION_TEST_AI",
+        "INTEGRATION_TEST_SECURITY",
+        "INTEGRATION_TEST_E2E",
+        "CHROME_QA_FUNCTIONAL",
+        "CHROME_QA_VISUAL",
+        "CHROME_QA_COMPLIANCE",
+        "BUG_FIX_BE",
+        "BUG_FIX_FE",
+        "DOCUMENTATION"
+      ]
+    },
+    "allowed_file_paths": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "api_contract_ref": { "type": ["string", "null"] },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "required_evidence": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "required": [
+    "task_id",
+    "feature_id",
+    "assigned_agent",
+    "task_type",
+    "allowed_file_paths",
+    "acceptance_criteria"
+  ]
+}

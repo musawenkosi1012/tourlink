@@ -1,0 +1,69 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AgentRegistryEntry",
+  "type": "object",
+  "properties": {
+    "agent_id": { "type": "string" },
+    "agent_type": {
+      "type": "string",
+      "enum": [
+        "MASTER_ORCHESTRATOR",
+        "PRODUCT_ARCHITECT",
+        "BACKEND_ARCHITECT",
+        "FRONTEND_ARCHITECT",
+        "BACKEND_IMPLEMENTATION",
+        "FRONTEND_IMPLEMENTATION",
+        "FEATURE_TESTER",
+        "INTEGRATION_TESTER_API",
+        "INTEGRATION_TESTER_DB",
+        "INTEGRATION_TESTER_AI",
+        "INTEGRATION_TESTER_SECURITY",
+        "INTEGRATION_TESTER_E2E",
+        "CHROME_QA_FUNCTIONAL",
+        "CHROME_QA_VISUAL",
+        "CHROME_QA_COMPLIANCE",
+        "BACKEND_BUG_FIX",
+        "FRONTEND_BUG_FIX",
+        "DOCUMENTATION"
+      ]
+    },
+    "specialisation": { "type": "string" },
+    "current_task": { "type": ["string", "null"] },
+    "status": {
+      "type": "string",
+      "enum": [
+        "PLANNED",
+        "READY",
+        "ASSIGNED",
+        "IN_PROGRESS",
+        "BLOCKED",
+        "TESTING",
+        "FAILED",
+        "FIXING",
+        "PASSED",
+        "COMPLETE",
+        "REJECTED"
+      ]
+    },
+    "dependencies": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "workspace": { "type": "string" },
+    "files_owned": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "test_scope": { "type": ["string", "null"] },
+    "created_at": { "type": "string" },
+    "updated_at": { "type": "string" }
+  },
+  "required": [
+    "agent_id",
+    "agent_type",
+    "specialisation",
+    "status",
+    "workspace",
+    "files_owned"
+  ]
+}

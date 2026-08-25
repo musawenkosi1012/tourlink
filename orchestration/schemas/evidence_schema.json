@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "EvidencePackage",
+  "type": "object",
+  "properties": {
+    "task_id": { "type": "string" },
+    "feature_id": { "type": "string" },
+    "agent_id": { "type": "string" },
+    "timestamp": { "type": "string" },
+    "files_changed": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "build_status": {
+      "type": "string",
+      "enum": ["SUCCESS", "FAILURE", "SKIPPED"]
+    },
+    "tests_executed": { "type": "integer" },
+    "tests_passed": { "type": "integer" },
+    "tests_failed": { "type": "integer" },
+    "test_log_summary": { "type": "string" },
+    "api_verification_status": {
+      "type": "string",
+      "enum": ["PASSED", "FAILED", "NOT_APPLICABLE"]
+    },
+    "chrome_qa_artifacts": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "known_limitations": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "required": [
+    "task_id",
+    "feature_id",
+    "agent_id",
+    "files_changed",
+    "build_status",
+    "tests_executed",
+    "tests_passed",
+    "tests_failed"
+  ]
+}
